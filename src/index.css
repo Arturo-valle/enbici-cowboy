@@ -1,0 +1,293 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+@import 'tailwindcss';
+
+/* ============================================
+   ENBICI × COWBOY.COM DESIGN SYSTEM
+   Colors: EXACT from Cowboy.com — DO NOT CHANGE
+   ============================================ */
+
+@theme {
+  /* === COWBOY.COM EXACT COLORS === */
+  --color-cowboy-dark: #1D1D1D;
+  --color-cowboy-light: #F5F5F5;
+  --color-cowboy-white: #FFFFFF;
+  --color-cowboy-green: #569D5F;
+
+  /* === SEMANTIC TOKENS === */
+  --color-bg-dark: #1D1D1D;
+  --color-bg-light: #F5F5F5;
+  --color-bg-white: #FFFFFF;
+  --color-text-primary: #1D1D1D;
+  --color-text-on-dark: #FFFFFF;
+  --color-text-muted-dark: rgba(248, 248, 245, 0.6);
+  --color-text-muted-light: rgba(29, 29, 29, 0.6);
+  --color-border-subtle: rgba(29, 29, 29, 0.05);
+  --color-overlay: rgba(29, 29, 29, 0.7);
+  --color-accent: #569D5F;
+
+  /* === TYPOGRAPHY === */
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+
+  /* === SPACING === */
+  --spacing-section-x: 2rem;
+  --spacing-section-y: 5rem;
+
+  /* === BORDER RADIUS === */
+  --radius-pill: 9999px;
+  --radius-card: 0.75rem;
+  --radius-sm: 0.25rem;
+}
+
+/* ============================================
+   BASE STYLES — Cowboy.com Pattern
+   ============================================ */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.6;
+  color: var(--color-text-primary);
+  background-color: var(--color-bg-light);
+  overflow-x: hidden;
+}
+
+/* ============================================
+   TYPOGRAPHY — SuisseIntl-style with Inter
+   Cowboy uses ONE font for everything
+   ============================================ */
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+/* ============================================
+   BUTTONS — Cowboy.com Pill Style
+   No shadows, no borders, pill radius
+   ============================================ */
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.875rem 2rem;
+  border-radius: var(--radius-pill);
+  font-weight: 500;
+  font-size: 0.9375rem;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.25, 0.1, 0.25, 1);
+  border: none;
+  outline: none;
+}
+
+/* On dark bg: white button */
+.btn-primary-on-dark {
+  background: var(--color-cowboy-white);
+  color: var(--color-cowboy-dark);
+}
+
+.btn-primary-on-dark:hover {
+  background: rgba(255, 255, 255, 0.9);
+  transform: translateY(-1px);
+}
+
+/* On light bg: dark button */
+.btn-primary-on-light {
+  background: var(--color-cowboy-dark);
+  color: var(--color-cowboy-white);
+}
+
+.btn-primary-on-light:hover {
+  background: rgba(29, 29, 29, 0.85);
+  transform: translateY(-1px);
+}
+
+/* Ghost / Secondary button */
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0;
+  background: transparent;
+  border: none;
+  color: inherit;
+  font-weight: 500;
+  font-size: 0.9375rem;
+  cursor: pointer;
+  text-decoration: none;
+  transition: opacity 0.2s;
+}
+
+.btn-ghost:hover {
+  opacity: 0.7;
+}
+
+/* ============================================
+   SECTIONS — Cowboy.com Alternation Pattern
+   Dark → White → Dark → Light → Dark
+   ============================================ */
+
+.section-dark {
+  background-color: var(--color-bg-dark);
+  color: var(--color-text-on-dark);
+}
+
+.section-white {
+  background-color: var(--color-bg-white);
+  color: var(--color-text-primary);
+}
+
+.section-light {
+  background-color: var(--color-bg-light);
+  color: var(--color-text-primary);
+}
+
+.section-full {
+  width: 100%;
+  max-width: 100vw;
+  padding: 0;
+  position: relative;
+}
+
+.section-padded {
+  padding: var(--spacing-section-y) var(--spacing-section-x);
+}
+
+/* ============================================
+   MARQUEE — CSS-only infinite scroll
+   ============================================ */
+
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-marquee {
+  animation: marquee 28s linear infinite;
+}
+
+/* ============================================
+   GRAIN OVERLAY — Premium texture
+   ============================================ */
+
+.grain::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0.035;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 128px 128px;
+  mix-blend-mode: overlay;
+  z-index: 1;
+}
+
+/* ============================================
+   SCROLL REVEAL — GSAP initial state
+   ============================================ */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+}
+
+.reveal.revealed {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.8s cubic-bezier(0.25, 0.1, 0.25, 1),
+              transform 0.8s cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+
+/* ============================================
+   COUNTER ANIMATION
+   ============================================ */
+
+@keyframes countUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ============================================
+   IMAGE HOVER EFFECTS
+   ============================================ */
+
+.img-zoom {
+  transition: transform 0.6s cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+
+.img-zoom:hover {
+  transform: scale(1.05);
+}
+
+/* ============================================
+   RESPONSIVE — Cowboy.com Breakpoints
+   Mobile-first, lg = 1024px
+   ============================================ */
+
+@media (max-width: 1023px) {
+  :root {
+    --spacing-section-x: 1.25rem;
+    --spacing-section-y: 3.5rem;
+  }
+}
+
+/* ============================================
+   REDUCED MOTION
+   ============================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee {
+    animation: none;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+  .grain::after {
+    display: none;
+  }
+  * {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+/* ============================================
+   SCROLLBAR — Minimal
+   ============================================ */
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(29, 29, 29, 0.2);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(29, 29, 29, 0.4);
+}
