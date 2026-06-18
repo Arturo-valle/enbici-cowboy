@@ -1,5 +1,6 @@
 // Enbici Nicaragua — Products Data
 // Maps to Cowboy.com product sections
+// Real images from GW Colombia Shopify store
 
 export interface Product {
   id: string;
@@ -12,6 +13,7 @@ export interface Product {
   images: string[];
   category: 'mountain' | 'urban' | 'kids' | 'road';
   tabLabel: string;
+  price?: string;
 }
 
 export const products: Product[] = [
@@ -29,13 +31,15 @@ export const products: Product[] = [
       'Ideal para ciudad y montaña',
     ],
     delivery: 'Disponible en tienda',
-    image: '/images/products/gw-zebra.jpg',
+    image: '/images/products/gw-zebra-hero.jpg',
     images: [
-      '/images/products/gw-zebra.jpg',
+      '/images/products/gw-zebra-1.jpg',
       '/images/products/gw-zebra-2.jpg',
+      '/images/products/gw-zebra-3.jpg',
     ],
     category: 'mountain',
     tabLabel: 'Zebra',
+    price: 'Desde C$15,000',
   },
   {
     id: 'gw-ocelot',
@@ -46,18 +50,20 @@ export const products: Product[] = [
       'Cuadro de aluminio reforzado',
       'Frenos de disco hidráulicos',
       'Suspensión delantera con ajuste',
-      'Transmisión 2x9 velocidades',
+      'Transmisión 1x10 velocidades',
       'Rines 29" para mayor rodado',
       'Pintura de alta durabilidad',
     ],
     delivery: 'Disponible en tienda',
-    image: '/images/products/gw-ocelot.jpg',
+    image: '/images/products/gw-ocelot-hero.jpg',
     images: [
-      '/images/products/gw-ocelot.jpg',
+      '/images/products/gw-ocelot-1.jpg',
       '/images/products/gw-ocelot-2.jpg',
+      '/images/products/gw-ocelot-3.jpg',
     ],
     category: 'mountain',
     tabLabel: 'Ocelot',
+    price: 'Desde C$25,000',
   },
 ];
 

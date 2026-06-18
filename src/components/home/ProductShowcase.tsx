@@ -68,25 +68,13 @@ export function ProductShowcase({ product, variant, tabs, activeTab, onTabChange
           {/* Right: Image */}
           <div className="relative">
             <div className="relative aspect-square overflow-hidden rounded-lg bg-bg-light/10">
-              {/* Placeholder with product name */}
-              <div className="absolute inset-0 flex items-center justify-center">
-                <div className="text-center">
-                  <div className={`text-6xl font-bold ${isDark ? 'text-white/10' : 'text-black/5'} mb-4`}>
-                    {product.name}
-                  </div>
-                  <p className={`text-sm ${isDark ? 'text-text-muted-dark' : 'text-text-muted-light'}`}>
-                    [Imagen del producto]
-                  </p>
-                </div>
-              </div>
-
-              {/* Image (when available) */}
-              {/* <img
+              {/* Real product image */}
+              <img
                 src={product.images[currentImage]}
                 alt={product.name}
                 className="w-full h-full object-cover img-zoom"
                 loading="lazy"
-              /> */}
+              />
             </div>
 
             {/* Image carousel controls */}

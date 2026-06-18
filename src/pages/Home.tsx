@@ -1,4 +1,6 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Hero } from '../components/home/Hero';
 import { ProductShowcase } from '../components/home/ProductShowcase';
 import { PressMarquee } from '../components/home/PressMarquee';
@@ -11,6 +13,8 @@ import { BlogSection } from '../components/home/BlogSection';
 import { KeepExploring } from '../components/home/KeepExploring';
 import { products } from '../data/products';
 
+gsap.registerPlugin(ScrollTrigger);
+
 export function Home() {
   const [activeProductTab, setActiveProductTab] = useState('gw-zebra');
   const featured = products.find((p) => p.id === activeProductTab) || products[0];
@@ -19,6 +23,37 @@ export function Home() {
     label: p.tabLabel,
     id: p.id,
   }));
+
+  // GSAP scroll reveal animations
+  useEffect(() => {
+    // Animate sections on scroll
+    const sections = document.querySelectorAll('section');
+    sections.forEach((section) => {
+      const revealElements = section.querySelectorAll('.reveal');
+      if (revealElements.length > 0) {
+        gsap.fromTo(
+          revealElements,
+          { opacity: 0, y: 40 },
+          {
+            opacity: 1,
+            y: 0,
+            duration: 0.8,
+            stagger: 0.1,
+            ease: 'power3.out',
+            scrollTrigger: {
+              trigger: section,
+              start: 'top 85%',
+              toggleActions: 'play none none none',
+            },
+          }
+        );
+      }
+    });
+
+    return () => {
+      ScrollTrigger.getAll().forEach((t) => t.kill());
+    };
+  }, []);
 
   return (
     <>
